@@ -25,3 +25,6 @@ venv/
 
 # Fotos originales de los carros en venta (las del sitio van en vehiculos/semillas/).
 carros_venta/
+
+# Fotos originales del local (las del sitio van en catalogo/semillas/fotos-local/).
+catalogo/FOTOS/

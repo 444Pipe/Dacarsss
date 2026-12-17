@@ -9,6 +9,7 @@ from django.db.models import Count, Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
+from django.utils.text import slugify
 from django.views.decorators.cache import cache_control
 
 from catalogo.models import Categoria, Marca, Producto
@@ -92,8 +93,12 @@ def _listado(request, categoria=None):
 
     busqueda = request.GET.get("q", "").strip()
     if busqueda:
+        # El slug no lleva tildes: por ahí «timon» encuentra «Timón».
+        sin_tildes = slugify(busqueda)
+        por_slug = Q(slug__contains=sin_tildes) if sin_tildes else Q()
         productos = productos.filter(
-            Q(nombre__icontains=busqueda)
+            por_slug
+            | Q(nombre__icontains=busqueda)
             | Q(resumen__icontains=busqueda)
             | Q(descripcion__icontains=busqueda)
             | Q(compatibilidad__icontains=busqueda)
@@ -286,7 +291,8 @@ def feed_google(request):
                 g(item, "sale_price", "{:.0f} COP".format(variante.precio))
             else:
                 g(item, "price", "{:.0f} COP".format(variante.precio))
-            g(item, "condition", "new")
+            usado = "de segunda" in producto.nombre.lower()
+            g(item, "condition", "used" if usado else "new")
             if producto.marca:
                 g(item, "brand", producto.marca.nombre)
             # Sin códigos de barras cargados: se le dice a Google que no hay

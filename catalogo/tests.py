@@ -126,6 +126,14 @@ class Filtros(Base):
         self.assertContains(r, "Llanta Grabber")
         self.assertNotContains(r, "Barra LED")
 
+    def test_buscar_sin_tildes(self):
+        cat = Categoria.objects.create(nombre="Interiores")
+        Producto.objects.create(nombre="Timón deportivo", categoria=cat)
+        for texto in ("timon", "timón", "Timon Deportivo"):
+            self.assertContains(self.client.get("/catalogo/", {"q": texto}), "Timón deportivo")
+        # Solo signos: no puede traer todo el catálogo.
+        self.assertNotContains(self.client.get("/catalogo/", {"q": "¿?"}), "Timón deportivo")
+
     def test_buscar_por_medida(self):
         r = self.client.get(reverse("catalogo:lista"), {"q": "265/65R17"})
         self.assertContains(r, "Llanta Grabber")
@@ -410,6 +418,70 @@ class CatalogoInicial(TestCase):
         Producto.objects.create(nombre="Barra LED", categoria=cat)
         self.cargar("--si-vacio")
         self.assertEqual(Producto.objects.count(), 1)
+
+
+class ProductosLocal(CatalogoInicial):
+    """Los productos fotografiados en el local en diciembre de 2026."""
+
+    def setUp(self):
+        super().setUp()
+        self.datos = json.loads((SEMILLAS / "local.json").read_text(encoding="utf-8"))
+        self.nuevos = [p for p in self.datos["productos"] if p["nuevo"]]
+        self.viejo = next(p for p in self.datos["productos"] if not p["nuevo"] and "nombre" in p)
+        excel = json.loads((SEMILLAS / "inventario.json").read_text(encoding="utf-8"))
+        self.excel = next(p for p in excel["productos"] if p["slug"] == self.viejo["slug"])
+
+    def cargar(self, *args):
+        call_command("productos_local", *args, stdout=io.StringIO(), stderr=io.StringIO())
+
+    def del_inventario(self, **cambios):
+        datos = {"nombre": self.excel["nombre"], "slug": self.excel["slug"], **cambios}
+        cat, _ = Categoria.objects.get_or_create(nombre=self.excel["categoria"])
+        return Producto.objects.create(categoria=cat, **datos)
+
+    def test_las_semillas_estan_completas(self):
+        slugs = [p["slug"] for p in self.datos["productos"]]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for p in self.datos["productos"]:
+            self.assertTrue(p["fotos"], p["slug"])
+            for f in p["fotos"]:
+                self.assertTrue((SEMILLAS / "fotos-local" / f["archivo"]).exists(), f["archivo"])
+            if "nombre" in p:
+                self.assertLessEqual(len(p["seo_titulo"]), 70, p["slug"])
+                self.assertLessEqual(len(p["resumen"]), 180, p["slug"])
+
+    def test_carga_los_productos_con_sus_fotos(self):
+        self.cargar()
+        self.assertEqual(Producto.objects.count(), len(self.nuevos))
+        self.assertEqual(
+            ImagenProducto.objects.count(), sum(len(p["fotos"]) for p in self.nuevos)
+        )
+        self.assertTrue(all(p.a_cotizar for p in Producto.objects.all()))
+
+    def test_completa_uno_del_inventario(self):
+        producto = self.del_inventario()
+        self.cargar("--si-falta")
+        producto.refresh_from_db()
+        self.assertEqual(producto.nombre, self.viejo["nombre"])
+        self.assertEqual(producto.descripcion, self.viejo["descripcion"])
+        self.assertEqual(producto.imagenes.count(), len(self.viejo["fotos"]))
+
+    def test_respeta_lo_editado_en_el_panel(self):
+        producto = self.del_inventario(nombre="Nombre del dueño", resumen="Resumen del dueño")
+        self.cargar()
+        producto.refresh_from_db()
+        self.assertEqual(producto.nombre, "Nombre del dueño")
+        self.assertEqual(producto.resumen, "Resumen del dueño")
+        self.assertEqual(producto.descripcion, self.viejo["descripcion"])
+
+    def test_en_el_arranque_no_toca_un_catalogo_con_productos(self):
+        # Ya cargado: lo que se borre del panel no vuelve.
+        self.cargar("--si-falta")
+        Producto.objects.filter(slug=self.nuevos[0]["slug"]).delete()
+        ImagenProducto.objects.all().delete()
+        self.cargar("--si-falta")
+        self.assertEqual(Producto.objects.count(), len(self.nuevos) - 1)
+        self.assertEqual(ImagenProducto.objects.count(), 0)
 
 
 class Ganancia(Base):

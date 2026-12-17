@@ -559,6 +559,15 @@ Shopping** mientras su única foto sea de referencia: Google exige la foto del
 producto real. Costo medido en noviembre de 2026: 0,5 créditos por imagen en
 calidad media con GPT Image 2.6.
 
+**Fotos del local, diciembre de 2026.** Los productos fotografiados en la
+tienda están en `catalogo/semillas/local.json` (ficha) y
+`catalogo/semillas/fotos-local/` (foto). Las imágenes salen de los originales de
+`catalogo/FOTOS/`, que no van al repo, con [tools/fotos-local.py](tools/fotos-local.py):
+recorte, fondo blanco y sombra, sin generar nada. `productos_local --si-falta`
+las carga una sola vez en el arranque: crea los productos nuevos a cotizar y les
+pone foto y texto a los del inventario, sin tocar precios ni lo editado en el
+panel.
+
 `portadas_categorias` sube cada portada con una huella de su contenido en el
 nombre (`iluminacion-3f9a1c2b.webp`). Si el webp del repositorio cambia, la
 huella cambia y el siguiente arranque la vuelve a subir; si no, no toca nada. Una
