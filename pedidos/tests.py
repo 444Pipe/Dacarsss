@@ -9,6 +9,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from catalogo.models import Categoria, Producto, Variante
+from catalogo.pruebas import crear_producto
 from inventario.models import Movimiento
 from inventario.servicios import SinStock, reservar
 from pedidos.models import ItemPedido, Pedido
@@ -17,7 +18,7 @@ from pedidos.models import ItemPedido, Pedido
 class Base(TestCase):
     def setUp(self):
         self.categoria = Categoria.objects.create(nombre="Llantas y rines")
-        self.producto = Producto.objects.create(
+        self.producto = crear_producto(
             nombre="Llanta todoterreno Grabber",
             categoria=self.categoria,
             resumen="Para trocha y carretera.",

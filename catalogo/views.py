@@ -206,7 +206,9 @@ def _listado(request, categoria=None):
                 else []
             ),
             "hay_vendibles": hay_vendibles,
-            "marcas": Marca.objects.filter(activa=True, productos__activo=True).distinct(),
+            "marcas": Marca.objects.filter(
+                activa=True, productos__in=Producto.objects.publicados()
+            ).distinct(),
             "pagina": pagina,
             "total": len(lista),
             "busqueda": busqueda,

@@ -177,10 +177,9 @@ banner y el enlace a su servicio.
 Cada tarjeta vende sola: un producto con una sola medida se agrega al carrito
 desde el listado; con varias, manda a la ficha a elegirla; a cotizar, abre
 WhatsApp. Las etiquetas «Nuevo» (cargado hace menos de 30 días), «-X%» (cuando
-hay `precio_antes`) y «Agotado» salen solas. Un producto sin foto muestra el
-icono de su categoría ([templates/catalogo/_ico_categoria.html](templates/catalogo/_ico_categoria.html))
-en vez de un recuadro gris: con 196 de los 262 importados sin foto, ese
-recuadro era la cara del catálogo.
+hay `precio_antes`) y «Agotado» salen solas. **Un producto sin foto
+real no se muestra en la web** (ni listado, ni ficha, ni buscador, ni sitemap) hasta que
+le carguen una. Las imágenes de referencia (IA) no cuentan; la regla está en `ProductoQuerySet.publicados`.
 
 ### El inventario masivo
 
@@ -548,11 +547,13 @@ logos ni caras. Las portadas son cuadradas de 840 px; las tarjetas, 3:2 en 600,
 900 y 1200 px de ancho. Las fotos de producto del catálogo siguen siendo las
 reales del local, sobre su fondo de estudio oscuro.
 
-Los productos del inventario que no tienen foto pueden llevar una **imagen de
-referencia**: se investiga la referencia en la web, se genera una foto de
+Desde diciembre de 2026 los productos que solo tienen una imagen de referencia
+**no se muestran** y el arranque ya no corre `fotos_referencia` (pedido del
+comercio). Así funcionaba: los productos del inventario que no tienen foto pueden
+llevar una **imagen de referencia**: se investiga la referencia en la web, se genera una foto de
 estudio del producto (sin logos) y se guarda en
 [catalogo/fotos-referencia/](catalogo/fotos-referencia/) como `<slug>.webp`,
-cuadrada de 1200 px. `fotos_referencia` las carga en cada arranque con
+cuadrada de 1200 px. `fotos_referencia` las carga con
 `referencia=True`, así la ficha dice «Imagen de referencia», y nunca pisa una
 foto cargada desde el panel. Esos productos **no entran al feed de Google
 Shopping** mientras su única foto sea de referencia: Google exige la foto del

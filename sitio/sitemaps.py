@@ -54,7 +54,9 @@ class Categorias(Sitemap):
         # sitemap es una invitación a Google a una página sin productos, y la
         # lee como contenido pobre (soft 404). Cuando le carguen el primer
         # producto, entra sola.
-        return Categoria.objects.filter(activa=True, productos__activo=True).distinct()
+        return Categoria.objects.filter(
+            activa=True, productos__in=Producto.objects.publicados()
+        ).distinct()
 
     def lastmod(self, obj):
         return obj.actualizado

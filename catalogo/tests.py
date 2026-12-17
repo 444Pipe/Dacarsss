@@ -11,6 +11,7 @@ from django.urls import reverse
 
 from catalogo.management.commands.catalogo_inicial import SEMILLAS
 from catalogo.models import Categoria, ImagenProducto, Marca, Producto, Variante
+from catalogo.pruebas import crear_producto
 
 
 class Base(TestCase):
@@ -19,7 +20,7 @@ class Base(TestCase):
             nombre="Iluminación", servicio="iluminacion-para-carros-villavicencio"
         )
         self.marca = Marca.objects.create(nombre="Osram")
-        self.producto = Producto.objects.create(
+        self.producto = crear_producto(
             nombre="Barra LED 22 pulgadas",
             categoria=self.categoria,
             marca=self.marca,
@@ -34,6 +35,29 @@ class Base(TestCase):
 
 
 class QueSePublica(Base):
+    def test_sin_foto_no_se_muestra_en_ningun_lado(self):
+        oculto = crear_producto(
+            foto=False,
+            nombre="Snorkel Safari",
+            categoria=Categoria.objects.create(nombre="Todoterreno"),
+            marca=Marca.objects.create(nombre="Marca Oculta"),
+        )
+        v = Variante.objects.create(producto=oculto, precio=950000, stock=1)
+        for url in ("/catalogo/", "/catalogo/?q=snorkel", "/sitemap.xml", "/"):
+            r = self.client.get(url)
+            for texto in ("Snorkel Safari", "snorkel-safari", "Todoterreno", "Marca Oculta"):
+                self.assertNotContains(r, texto)
+        self.assertEqual(self.client.get(oculto.get_absolute_url()).status_code, 404)
+        self.assertEqual(
+            self.client.post(reverse("pedidos:agregar"), {"sku": v.sku}).status_code, 404
+        )
+        # Una imagen hecha con IA no alcanza.
+        ImagenProducto.objects.create(producto=oculto, imagen="p/ia.webp", referencia=True)
+        self.assertNotContains(self.client.get("/catalogo/"), "Snorkel Safari")
+        # Con la primera foto real aparece solo.
+        ImagenProducto.objects.create(producto=oculto, imagen="p/snorkel.webp")
+        self.assertContains(self.client.get("/catalogo/"), "Snorkel Safari")
+
     def test_el_catalogo_lista_el_producto(self):
         r = self.client.get(reverse("catalogo:lista"))
         self.assertEqual(r.status_code, 200)
@@ -42,14 +66,14 @@ class QueSePublica(Base):
     def test_un_producto_sin_variantes_sale_a_cotizar(self):
         # Sin precio se publica igual, con el botón de WhatsApp en vez del
         # carrito: así es como DACARS muestra hoy su catálogo.
-        snorkel = Producto.objects.create(nombre="Snorkel Safari", categoria=self.categoria)
+        snorkel = crear_producto(nombre="Snorkel Safari", categoria=self.categoria)
         self.assertTrue(snorkel.a_cotizar)
         r = self.client.get(reverse("catalogo:lista"))
         self.assertIn(snorkel, r.context["pagina"].object_list)
         self.assertContains(r, "Cotizar Snorkel Safari por WhatsApp")
 
     def test_la_ficha_a_cotizar_no_ofrece_carrito(self):
-        snorkel = Producto.objects.create(nombre="Snorkel Safari", categoria=self.categoria)
+        snorkel = crear_producto(nombre="Snorkel Safari", categoria=self.categoria)
         html = self.client.get(snorkel.get_absolute_url()).content.decode()
         self.assertIn("Cotizar por WhatsApp", html)
         self.assertNotIn('id="form-compra"', html)
@@ -60,17 +84,17 @@ class QueSePublica(Base):
     def test_la_ficha_a_cotizar_no_publica_un_product_sin_precio(self):
         # Google exige offers con precio en un Product: sin él, Search Console
         # marca error en cada ficha. Las migas sí salen.
-        snorkel = Producto.objects.create(nombre="Snorkel Safari", categoria=self.categoria)
+        snorkel = crear_producto(nombre="Snorkel Safari", categoria=self.categoria)
         html = self.client.get(snorkel.get_absolute_url()).content.decode()
         self.assertNotIn('"@type": "Product"', html)
         self.assertIn('"@type": "BreadcrumbList"', html)
 
     def test_a_cotizar_no_es_agotado(self):
-        snorkel = Producto.objects.create(nombre="Snorkel Safari", categoria=self.categoria)
+        snorkel = crear_producto(nombre="Snorkel Safari", categoria=self.categoria)
         self.assertFalse(snorkel.agotado)
 
     def test_con_precio_deja_de_estar_a_cotizar(self):
-        snorkel = Producto.objects.create(nombre="Snorkel Safari", categoria=self.categoria)
+        snorkel = crear_producto(nombre="Snorkel Safari", categoria=self.categoria)
         Variante.objects.create(producto=snorkel, precio=950000, stock=1)
         self.assertFalse(Producto.objects.get(pk=snorkel.pk).a_cotizar)
 
@@ -100,11 +124,9 @@ class QueSePublica(Base):
 
     def test_sin_foto_no_hay_product_en_el_json_ld(self):
         # Google exige image en el Product: sin foto, cada ficha saldría como
-        # error en Search Console. La página se indexa igual; el resultado
-        # enriquecido espera a la foto.
-        html = self.client.get(self.producto.get_absolute_url()).content.decode()
-        self.assertNotIn('"@type": "Product"', html)
-        self.assertIn('"@type": "BreadcrumbList"', html)
+        # error en Search Console. Hoy ni siquiera se publica.
+        ImagenProducto.objects.all().delete()
+        self.assertEqual(self.client.get(self.producto.get_absolute_url()).status_code, 404)
 
     def test_un_agotado_se_marca_como_tal_en_el_json_ld(self):
         ImagenProducto.objects.create(producto=self.producto, imagen="p/barra.webp")
@@ -118,7 +140,7 @@ class Filtros(Base):
     def setUp(self):
         super().setUp()
         self.otra = Categoria.objects.create(nombre="Llantas y rines")
-        self.llanta = Producto.objects.create(nombre="Llanta Grabber AT", categoria=self.otra)
+        self.llanta = crear_producto(nombre="Llanta Grabber AT", categoria=self.otra)
         Variante.objects.create(producto=self.llanta, nombre="265/65R17", precio=850000, stock=0)
 
     def test_filtrar_por_categoria(self):
@@ -128,7 +150,7 @@ class Filtros(Base):
 
     def test_buscar_sin_tildes(self):
         cat = Categoria.objects.create(nombre="Interiores")
-        Producto.objects.create(nombre="Timón deportivo", categoria=cat)
+        crear_producto(nombre="Timón deportivo", categoria=cat)
         for texto in ("timon", "timón", "Timon Deportivo"):
             self.assertContains(self.client.get("/catalogo/", {"q": texto}), "Timón deportivo")
         # Solo signos: no puede traer todo el catálogo.
@@ -186,7 +208,7 @@ class Categorias(Base):
 
     def test_la_entrada_muestra_las_categorias_en_grande(self):
         otra = Categoria.objects.create(nombre="Pitos y alarmas")
-        Producto.objects.create(nombre="Pito caracol", categoria=otra)
+        crear_producto(nombre="Pito caracol", categoria=otra)
         r = self.client.get(reverse("catalogo:lista"))
         self.assertEqual(len(r.context["portadas"]), 2)
         # Con un filtro puesto, lo que se busca son productos.
@@ -206,6 +228,7 @@ class Fotos(Base):
         self.assertIn("barra-en-hilux.webp", html)
 
     def test_la_imagen_de_referencia_se_etiqueta_en_la_ficha(self):
+        self.producto.imagenes.update(orden=1)
         ImagenProducto.objects.create(
             producto=self.producto, imagen="p/barra-en-hilux.webp", orden=0,
             tipo=ImagenProducto.INSTALADO, referencia=True,
@@ -284,7 +307,7 @@ class FeedGoogle(Base):
         self.assertNotIn(self.variante.sku, self.feed())
 
     def test_a_cotizar_no_entra(self):
-        snorkel = Producto.objects.create(nombre="Snorkel Safari", categoria=self.categoria)
+        snorkel = crear_producto(nombre="Snorkel Safari", categoria=self.categoria)
         ImagenProducto.objects.create(producto=snorkel, imagen="p/snorkel.webp")
         self.assertNotIn("Snorkel Safari", self.feed())
 
@@ -332,7 +355,7 @@ class InventarioMasivo(TestCase):
         self.assertEqual(Variante.objects.count(), len(con_precio))
         # Los que tienen precio se venden con carrito; el resto, a cotizar.
         self.assertEqual(
-            Producto.objects.publicados().count(), len(productos)
+            Producto.objects.count(), len(productos)
         )
 
     def test_correrlo_dos_veces_no_duplica(self):
@@ -415,7 +438,7 @@ class CatalogoInicial(TestCase):
         # Así un producto borrado a propósito no reaparece en el siguiente
         # despliegue.
         cat = Categoria.objects.create(nombre="Iluminación")
-        Producto.objects.create(nombre="Barra LED", categoria=cat)
+        crear_producto(nombre="Barra LED", categoria=cat)
         self.cargar("--si-vacio")
         self.assertEqual(Producto.objects.count(), 1)
 
@@ -437,7 +460,7 @@ class ProductosLocal(CatalogoInicial):
     def del_inventario(self, **cambios):
         datos = {"nombre": self.excel["nombre"], "slug": self.excel["slug"], **cambios}
         cat, _ = Categoria.objects.get_or_create(nombre=self.excel["categoria"])
-        return Producto.objects.create(categoria=cat, **datos)
+        return crear_producto(foto=False, categoria=cat, **datos)
 
     def test_las_semillas_estan_completas(self):
         slugs = [p["slug"] for p in self.datos["productos"]]

@@ -13,7 +13,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from catalogo.models import Variante
+from catalogo.models import Producto, Variante
 from inventario.servicios import SinStock
 from pedidos.carrito import Carrito
 from pedidos.forms import FormPedido
@@ -50,7 +50,10 @@ def ver(request):
 @require_POST
 def agregar(request):
     variante = get_object_or_404(
-        Variante, sku=request.POST.get("sku", ""), activa=True, producto__activo=True
+        Variante,
+        sku=request.POST.get("sku", ""),
+        activa=True,
+        producto__in=Producto.objects.publicados(),
     )
     try:
         cantidad = int(request.POST.get("cantidad", "1"))

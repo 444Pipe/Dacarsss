@@ -77,7 +77,8 @@ class ElPanelSeDibuja(TestCase):
     """
 
     def setUp(self):
-        from catalogo.models import Categoria, Producto, Variante
+        from catalogo.models import Categoria, Variante
+        from catalogo.pruebas import crear_producto
         from inventario import servicios
         from pedidos.models import ItemPedido, Pedido
 
@@ -87,20 +88,20 @@ class ElPanelSeDibuja(TestCase):
         categoria = Categoria.objects.create(nombre="Llantas y rines")
 
         # Un producto de cada situación, para tocar todas las ramas.
-        completo = Producto.objects.create(nombre="Llanta con stock", categoria=categoria)
+        completo = crear_producto(nombre="Llanta con stock", categoria=categoria)
         Variante.objects.create(producto=completo, nombre="265/65R17", precio=850000, stock=9)
 
-        bajo = Producto.objects.create(nombre="Llanta bajo minimo", categoria=categoria)
+        bajo = crear_producto(nombre="Llanta bajo minimo", categoria=categoria)
         Variante.objects.create(producto=bajo, precio=620000, stock=1, stock_minimo=3)
 
-        agotado = Producto.objects.create(nombre="Llanta agotada", categoria=categoria)
+        agotado = crear_producto(nombre="Llanta agotada", categoria=categoria)
         self.agotada = Variante.objects.create(producto=agotado, precio=700000, stock=0)
 
         # Sin variantes: no tiene precio ni existencias que mostrar.
-        Producto.objects.create(nombre="Producto a medio cargar", categoria=categoria)
+        crear_producto(nombre="Producto a medio cargar", categoria=categoria)
 
         # Un rango de precios, y una variante con unidades reservadas.
-        rango = Producto.objects.create(nombre="Llanta con medidas", categoria=categoria)
+        rango = crear_producto(nombre="Llanta con medidas", categoria=categoria)
         reservada = Variante.objects.create(producto=rango, nombre="chica", precio=400000, stock=8)
         Variante.objects.create(producto=rango, nombre="grande", precio=900000, stock=4)
         servicios.reservar(reservada, 3)

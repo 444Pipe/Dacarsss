@@ -16,8 +16,8 @@ o editado desde el panel no reaparece ni se pisa en el siguiente
 despliegue. A un producto existente jamás lo modifica, ni en el modo
 manual: el panel es la fuente de verdad después de la primera carga.
 
-Ninguna foto se sube acá: estos productos entran sin imagen y la ficha
-muestra «Foto en camino». El feed de Google Merchant los deja afuera hasta
+Ninguna foto se sube acá: estos productos entran sin imagen y por eso
+no se muestran en la web. El feed de Google Merchant los deja afuera hasta
 que tengan foto (Google exige imagen), así que cargarles fotos desde el
 panel los va metiendo al feed solos.
 """

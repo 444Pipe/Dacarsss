@@ -118,8 +118,19 @@ class ProductoQuerySet(models.QuerySet):
         catálogo de DACARS, que no publica precios porque dependen del
         vehículo y de la instalación. El día que se le carga una variante con
         precio, pasa solo a venderse con carrito.
+
+        Uno sin foto real, en cambio, no se muestra en ningún lado (pedido
+        del comercio, diciembre de 2026): ni los que no tienen foto ni los
+        que solo tienen una de referencia, hecha con IA. Aparecen solos
+        apenas les carguen una.
         """
-        return self.filter(activo=True, categoria__activa=True)
+        return self.con_foto_real().filter(activo=True, categoria__activa=True)
+
+    def con_foto_real(self, tiene=True):
+        reales = ImagenProducto.objects.filter(
+            producto=models.OuterRef("pk"), referencia=False
+        )
+        return self.filter(models.Exists(reales) if tiene else ~models.Exists(reales))
 
     def con_todo(self):
         return self.select_related("categoria", "marca").prefetch_related(
@@ -328,7 +339,8 @@ class ImagenProducto(models.Model):
         verbose_name="imagen de referencia",
         help_text="Marcala si no es una foto real de este producto (generada con "
         "IA o sacada del fabricante). La ficha le pone la etiqueta «Imagen de "
-        "referencia», para no prometer algo que no es exactamente así.",
+        "referencia» y, si el producto no tiene además una foto real, no se "
+        "muestra en la web.",
     )
     orden = models.PositiveSmallIntegerField(
         default=0, help_text="La de menor número es la principal."

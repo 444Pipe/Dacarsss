@@ -104,7 +104,7 @@ class FiltroCompletitud(admin.SimpleListFilter):
 
     def lookups(self, request, model_admin):
         return [
-            ("sin_foto", "Sin fotos"),
+            ("sin_foto", "Sin foto real (no se ven)"),
             ("sin_variante", "A cotizar (sin precio)"),
             ("sin_descripcion", "Sin descripción"),
             ("listo", "Completos"),
@@ -112,13 +112,13 @@ class FiltroCompletitud(admin.SimpleListFilter):
 
     def queryset(self, request, queryset):
         if self.value() == "sin_foto":
-            return queryset.filter(imagenes__isnull=True)
+            return queryset.con_foto_real(False)
         if self.value() == "sin_variante":
             return queryset.filter(variantes__isnull=True)
         if self.value() == "sin_descripcion":
             return queryset.filter(descripcion="")
         if self.value() == "listo":
-            return queryset.filter(imagenes__isnull=False, variantes__isnull=False).exclude(
+            return queryset.con_foto_real().filter(variantes__isnull=False).exclude(
                 descripcion=""
             ).distinct()
         return queryset
@@ -371,7 +371,10 @@ class ProductoAdmin(admin.ModelAdmin):
 
     @admin.display(description="en el sitio", boolean=True)
     def publicado(self, obj):
-        return obj.activo and obj.categoria.activa
+        # Sin foto no se muestra: ver ProductoQuerySet.publicados.
+        return obj.activo and obj.categoria.activa and (
+            obj.imagenes.filter(referencia=False).exists()
+        )
 
     def save_formset(self, request, form, formset, change):
         """Las variantes del inline también pasan por inventario."""
@@ -390,7 +393,8 @@ class ProductoAdmin(admin.ModelAdmin):
     @admin.action(description="Publicar en el sitio")
     def publicar(self, request, queryset):
         n = queryset.update(activo=True)
-        self.message_user(request, "{} producto(s) publicado(s).".format(n))
+        self.message_user(request, "{} producto(s) publicado(s). Los que no tienen foto se ven "
+            "cuando les cargues una.".format(n))
 
     @admin.action(description="Sacar del sitio")
     def despublicar(self, request, queryset):

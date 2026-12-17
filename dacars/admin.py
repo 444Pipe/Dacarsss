@@ -74,9 +74,7 @@ class PanelDacars(admin.AdminSite):
 
         pedidos_nuevos = Pedido.objects.filter(estado=Pedido.NUEVO).count()
 
-        sin_foto = Producto.objects.filter(
-            activo=True, imagenes__isnull=True
-        ).count()
+        sin_foto = Producto.objects.filter(activo=True).con_foto_real(False).count()
 
         lista = reverse("admin:catalogo_variante_changelist")
         productos = reverse("admin:catalogo_producto_changelist")
@@ -105,8 +103,8 @@ class PanelDacars(admin.AdminSite):
             ),
             _ficha(
                 sin_foto,
-                "Sin fotos",
-                "Se ven pobres en el catálogo de la web",
+                "Sin foto real",
+                "No se muestran en la web hasta tener foto propia",
                 productos + "?completitud=sin_foto",
                 "neutro",
             ),

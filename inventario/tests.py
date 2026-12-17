@@ -10,6 +10,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from catalogo.models import Categoria, Producto, Variante
+from catalogo.pruebas import crear_producto
 from inventario import servicios
 from inventario.models import Movimiento
 
@@ -17,7 +18,7 @@ from inventario.models import Movimiento
 class Base(TestCase):
     def setUp(self):
         self.categoria = Categoria.objects.create(nombre="Iluminación")
-        self.producto = Producto.objects.create(nombre="Barra LED 22 pulgadas", categoria=self.categoria)
+        self.producto = crear_producto(nombre="Barra LED 22 pulgadas", categoria=self.categoria)
         self.variante = Variante.objects.create(
             producto=self.producto, precio=480000, stock=10, stock_minimo=3
         )
