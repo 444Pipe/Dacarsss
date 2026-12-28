@@ -192,6 +192,11 @@ DATABASES = {
         conn_health_checks=True,
     )
 }
+if DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":
+    # Railway suspende la base cuando no hay tráfico y rechaza la primera
+    # conexión mientras arranca. Este motor espera a que despierte.
+    DATABASES["default"]["ENGINE"] = "dacars.postgres_paciente"
+    DATABASES["default"].setdefault("OPTIONS", {}).setdefault("connect_timeout", 5)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
