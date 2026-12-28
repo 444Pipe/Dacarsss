@@ -84,10 +84,11 @@ Esto es lo más importante para el SEO y conviene no perderlo de vista.
 | URL | Qué sirve |
 |---|---|
 | `/` | Portada |
-| `/ppf-villavicencio` y las otras 11 | Las landings de servicio |
+| `/ppf-villavicencio` y las otras 9 | Las landings de servicio |
 | `/personalizacion-de-vehiculos-meta` | El hub del departamento del Meta |
 | `/<página>.html` y `/<página>/` | Redirigen 301 a `/<página>` |
 | `/index.html` | Redirige 301 a `/` |
+| `/latoneria-villavicencio`, `/pintura-automotriz-villavicencio` | Servicios retirados: 301 a PDR y a detailing |
 | `/catalogo/` | El catálogo completo |
 | `/catalogo/<categoria>/` | Una categoría |
 | `/producto/<slug>/` | La ficha de un producto |
@@ -539,7 +540,7 @@ hay productos que mostrar. Las tarjetas de categoría (`.rubro`) están en
 ### Las imágenes generadas
 
 Las portadas de las 10 categorías ([catalogo/portadas/](catalogo/portadas/)) y las
-fotos de las 12 tarjetas de servicios de la portada
+fotos de las 10 tarjetas de servicios de la portada
 (`static/img/servicios/card-*`) se generaron con GPT Image 2.6 a través del
 conector de Higgsfield, en noviembre de 2026, con un brief común: producto o
 escena sobre estudio blanco / taller claro, luz de día, acento azul, sin texto ni

@@ -1,8 +1,8 @@
 {% extends "sitio/base.html" %}{% load static dacars %}
 
 {% block meta %}<title>Lujos, PPF y Detailing en el Meta | DACARS Villavicencio</title>
-<meta name="description" content="Lujos, 4x4, PPF, detailing, polarizados, pintura y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.">
-<meta name="keywords" content="lujos para carros meta, accesorios para carros meta, ppf meta, polarizados meta, detailing meta, taller de lujos meta, personalizacion de vehiculos meta, accesorios 4x4 meta, pintura para carros meta, lujos para carros acacias, polarizados granada meta, accesorios para carros puerto lopez, taller de carros meta, autolujos meta, llantas meta">
+<meta name="description" content="Lujos, 4x4, PPF, detailing, polarizados y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.">
+<meta name="keywords" content="lujos para carros meta, accesorios para carros meta, ppf meta, polarizados meta, detailing meta, taller de lujos meta, personalizacion de vehiculos meta, accesorios 4x4 meta, lujos para carros acacias, polarizados granada meta, accesorios para carros puerto lopez, taller de carros meta, autolujos meta, llantas meta">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="DACARS VILLAVICENCIO S.A.S">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="DACARS">
 <meta property="og:title" content="Lujos, PPF y Detailing en el Meta | DACARS Villavicencio">
-<meta property="og:description" content="Lujos, 4x4, PPF, detailing, polarizados, pintura y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.">
+<meta property="og:description" content="Lujos, 4x4, PPF, detailing, polarizados y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.">
 <meta property="og:url" content="{{ negocio.sitio }}/personalizacion-de-vehiculos-meta">
 <meta property="og:image" content="https://res.cloudinary.com/a0e9tgif/image/upload/q_auto/v1789710036/dacars/og-image">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="DACARS — personalización de vehículos en Villavicencio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lujos, PPF y Detailing en el Meta | DACARS Villavicencio">
-<meta name="twitter:description" content="Lujos, 4x4, PPF, detailing, polarizados, pintura y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.">
+<meta name="twitter:description" content="Lujos, 4x4, PPF, detailing, polarizados y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.">
 <meta name="twitter:image" content="https://res.cloudinary.com/a0e9tgif/image/upload/q_auto/v1789710036/dacars/og-image">
 
 {% include "sitio/_iconos.html" %}
@@ -48,7 +48,7 @@
       "@id": "{{ negocio.sitio }}/personalizacion-de-vehiculos-meta#pagina",
       "url": "{{ negocio.sitio }}/personalizacion-de-vehiculos-meta",
       "name": "Lujos, PPF y Detailing en el Meta | DACARS Villavicencio",
-      "description": "Lujos, 4x4, PPF, detailing, polarizados, pintura y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.",
+      "description": "Lujos, 4x4, PPF, detailing, polarizados y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.",
       "inLanguage": "es-CO",
       "isPartOf": {
         "@id": "{{ negocio.sitio }}/#sitio"
@@ -68,7 +68,7 @@
       "@type": "Service",
       "@id": "{{ negocio.sitio }}/personalizacion-de-vehiculos-meta#servicio",
       "name": "Personalización de vehículos en el departamento del Meta",
-      "description": "Lujos, 4x4, PPF, detailing, polarizados, pintura y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.",
+      "description": "Lujos, 4x4, PPF, detailing, polarizados y kits de actualización para todo el Meta. Atendemos Acacías, Granada y Puerto López desde Villavicencio.",
       "url": "{{ negocio.sitio }}/personalizacion-de-vehiculos-meta",
       "serviceType": "Personalización y protección de vehículos",
       "category": "Automotriz",
@@ -367,34 +367,6 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Latonería",
-              "url": "{{ negocio.sitio }}/latoneria-villavicencio",
-              "areaServed": {
-                "@id": "{{ negocio.sitio }}/personalizacion-de-vehiculos-meta#meta"
-              },
-              "provider": {
-                "@id": "{{ negocio.sitio }}/#dacars"
-              }
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Pintura automotriz",
-              "url": "{{ negocio.sitio }}/pintura-automotriz-villavicencio",
-              "areaServed": {
-                "@id": "{{ negocio.sitio }}/personalizacion-de-vehiculos-meta#meta"
-              },
-              "provider": {
-                "@id": "{{ negocio.sitio }}/#dacars"
-              }
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
               "name": "Polarizados",
               "url": "{{ negocio.sitio }}/polarizados-villavicencio",
               "areaServed": {
@@ -547,7 +519,7 @@
           "name": "¿Van hasta mi municipio a hacer el trabajo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Los trabajos se hacen en el taller de Villavicencio, porque el PPF, la pintura, el polarizado y el detailing necesitan área controlada, sin polvo y con tiempos de curado. Un trabajo de estos hecho a la intemperie se daña, y preferimos decírtelo antes que prometerte algo que quedaría mal."
+            "text": "No. Los trabajos se hacen en el taller de Villavicencio, porque el PPF, el polarizado y el detailing necesitan área controlada, sin polvo y con tiempos de curado. Un trabajo de estos hecho a la intemperie se daña, y preferimos decírtelo antes que prometerte algo que quedaría mal."
           }
         },
         {
@@ -555,7 +527,7 @@
           "name": "Vengo de lejos. ¿Cuánto tiempo va a estar el carro en el taller?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depende del servicio, y por eso te lo decimos al cotizar y no al recibir el carro. Un polarizado es de horas; un PPF completo o una pintura general son de varios días. Si vienes de Granada, Puerto Gaitán o Fuente de Oro, organizamos la agenda alrededor de eso."
+            "text": "Depende del servicio, y por eso te lo decimos al cotizar y no al recibir el carro. Un polarizado es de horas; un PPF completo es de varios días. Si vienes de Granada, Puerto Gaitán o Fuente de Oro, organizamos la agenda alrededor de eso."
           }
         },
         {
@@ -571,7 +543,7 @@
           "name": "¿Vale la pena viajar desde Granada o Acacías por esto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depende de qué necesites. Para un servicio pequeño, quizá no. Para PPF, pintura, detailing de corrección o un equipamiento 4x4 completo, la mayoría de nuestros clientes del sur del Meta hace el viaje porque es donde consiguen el material y la mano de obra especializada. Cuéntanos tu caso y te decimos con franqueza si te conviene."
+            "text": "Depende de qué necesites. Para un servicio pequeño, quizá no. Para PPF, detailing de corrección o un equipamiento 4x4 completo, la mayoría de nuestros clientes del sur del Meta hace el viaje porque es donde consiguen el material y la mano de obra especializada. Cuéntanos tu caso y te decimos con franqueza si te conviene."
           }
         },
         {
@@ -579,7 +551,7 @@
           "name": "¿Cotizan por WhatsApp sin que lleve el carro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, para la mayoría de los servicios. Con la marca, el modelo, el año y unas fotos podemos darte un rango cerrado. Lo que sí necesita ver el carro en persona es la pintura y el PDR, porque el estado real de la lámina no siempre se aprecia en una foto."
+            "text": "Sí, para la mayoría de los servicios. Con la marca, el modelo, el año y unas fotos podemos darte un rango cerrado. Lo que sí necesita ver el carro en persona es el PDR, porque el estado real de la lámina no siempre se aprecia en una foto."
           }
         },
         {
@@ -942,7 +914,7 @@
     <p class="tag" data-reveal>Cobertura &middot; Departamento del Meta</p>
     <h1 class="shero__title" data-reveal><span class="chrome">Personalización de vehículos en el Meta</span></h1>
     <p class="shero__sub" data-reveal>Un taller en Villavicencio que atiende todo el departamento</p>
-    <p class="shero__lead" data-reveal>Lujos, accesorios 4x4, PPF, detailing, polarizados y pintura para
+    <p class="shero__lead" data-reveal>Lujos, accesorios 4x4, PPF, detailing y polarizados para
       quienes vienen de Acacías, Granada, Puerto López, Restrepo y el resto del Meta.</p>
     <div class="hero__cta" data-reveal>
       <a class="btn btn--primary" href="https://wa.me/573112629406?text=Hola%20DACARS%2C%20vengo%20de%20otro%20municipio%20del%20Meta%20y%20quiero%20cotizar%20un%20servicio." target="_blank" rel="noopener">
@@ -966,7 +938,7 @@
       para que sepas de antemano cuánto se demora tu trabajo, qué conviene combinar y si el viaje te cuadra,
       antes de arrancar.</p>
     <p class="sec__lead" data-reveal>Lo decimos claro desde ya: <strong>no vamos hasta tu municipio</strong>.
-      El PPF, la pintura, el polarizado y el detailing de corrección necesitan área controlada y tiempos
+      El PPF, el polarizado y el detailing de corrección necesitan área controlada y tiempos
       de curado que no se improvisan. Lo que sí hacemos es organizar la visita para que viajes una sola vez.</p>
   </div>
 </section>
@@ -988,7 +960,7 @@
         </article>
         <article class="card" data-reveal>
           <h3>Trabajos que necesitan área controlada</h3>
-          <p>El PPF, la pintura y el detailing de corrección dependen de trabajar sin polvo y con tiempos de curado respetados. Eso no se improvisa en un patio.</p>
+          <p>El PPF y el detailing de corrección dependen de trabajar sin polvo y con tiempos de curado respetados. Eso no se improvisa en un patio.</p>
         </article>
     </div>
   </div>
@@ -1054,7 +1026,7 @@
         <article class="card" data-reveal>
           <h3>Guamal</h3>
           <p><strong>unos 38 km</strong> desde el taller &middot; vía al sur, pasando Acacías</p>
-          <p>Piedemonte y fincas. Vehículos que trabajan: estribos, protectores de bajos, llantas y pintura de paneles castigados por el sol y la carga.</p>
+          <p>Piedemonte y fincas. Vehículos que trabajan: estribos, protectores de bajos, llantas y detailing para la pintura castigada por el sol y la carga.</p>
         </article>
         <article class="card" data-reveal>
           <h3>Castilla la Nueva</h3>
@@ -1064,7 +1036,7 @@
         <article class="card" data-reveal>
           <h3>San Carlos de Guaroa</h3>
           <p><strong>unos 60 km</strong> desde el taller &middot; vía al sur y desvío hacia el oriente</p>
-          <p>Territorio de palma. Vehículos de trabajo duro que llegan por llantas, protección de pintura y repintes de platón y guardafangos.</p>
+          <p>Territorio de palma. Vehículos de trabajo duro que llegan por llantas, cubiertas de platón y protección de pintura.</p>
         </article>
         <article class="card" data-reveal>
           <h3>San Martín</h3>
@@ -1089,12 +1061,12 @@
         <article class="card" data-reveal>
           <h3>Fuente de Oro</h3>
           <p><strong>unos 110 km</strong> desde el taller &middot; vía al sur, pasando Granada</p>
-          <p>Agro del Ariari. Camionetas de carga liviana que llegan por cubiertas, llantas, protectores y pintura, casi siempre agendando el trabajo con antelación.</p>
+          <p>Agro del Ariari. Camionetas de carga liviana que llegan por cubiertas, llantas y protectores, casi siempre agendando el trabajo con antelación.</p>
         </article>
         <article class="card" data-reveal>
           <h3>Puerto Gaitán</h3>
           <p><strong>unos 185 km</strong> desde el taller &middot; vía al oriente, pasando Puerto López</p>
-          <p>El viaje más largo de los frecuentes: tres horas largas de ida. Por eso desde acá casi siempre se agendan trabajos que valen el desplazamiento —PPF completo, pintura, equipamiento 4x4 de una vez— y el carro se deja varios días.</p>
+          <p>El viaje más largo de los frecuentes: tres horas largas de ida. Por eso desde acá casi siempre se agendan trabajos que valen el desplazamiento —PPF completo, equipamiento 4x4 de una vez— y el carro se deja varios días.</p>
         </article>
     </div>
     <p class="sec__foot" data-reveal>¿Tu municipio no está en la lista? Igual te atendemos.
@@ -1108,7 +1080,7 @@
     <header class="sec__head">
       <p class="tag" data-reveal>Servicios</p>
       <h2 class="sec__title chrome" data-reveal>Lo que puedes resolver en una sola visita</h2>
-      <p class="sec__lead" data-reveal>Doce especialidades en el mismo taller. Si viajas desde lejos,
+      <p class="sec__lead" data-reveal>Diez especialidades en el mismo taller. Si viajas desde lejos,
         combinar varias es justamente lo que hace que el desplazamiento valga la pena.</p>
     </header>
     <div class="cards cards--3">
@@ -1126,16 +1098,6 @@
           <h3>Kits de actualización</h3>
           <p>Frente, cola e interior del modelo nuevo sobre tu carro. En el Llano la Toyota de trabajo se cuida y dura: llega el punto en que lo único viejo es la cara.</p>
           <a class="card__mas" href="/kits-de-actualizacion-villavicencio">Kits de actualización en Villavicencio &rarr;</a>
-        </article>
-        <article class="card" data-reveal>
-          <h3>Latonería</h3>
-          <p>Enderezado de lámina y masillado. Si vienes de lejos conviene resolverlo junto con la pintura: un solo viaje, una sola cotización.</p>
-          <a class="card__mas" href="/latoneria-villavicencio">Latonería en Villavicencio &rarr;</a>
-        </article>
-        <article class="card" data-reveal>
-          <h3>Pintura automotriz</h3>
-          <p>Repinte de paneles y pintura general. En el Meta el sol quema el barniz del techo y el capó más rápido que en el resto del país.</p>
-          <a class="card__mas" href="/pintura-automotriz-villavicencio">Pintura automotriz en Villavicencio &rarr;</a>
         </article>
         <article class="card" data-reveal>
           <h3>Polarizados</h3>
@@ -1189,11 +1151,11 @@
       </details>
       <details data-reveal>
         <summary>¿Van hasta mi municipio a hacer el trabajo?</summary>
-        <div><p>No. Los trabajos se hacen en el taller de Villavicencio, porque el PPF, la pintura, el polarizado y el detailing necesitan área controlada, sin polvo y con tiempos de curado. Un trabajo de estos hecho a la intemperie se daña, y preferimos decírtelo antes que prometerte algo que quedaría mal.</p></div>
+        <div><p>No. Los trabajos se hacen en el taller de Villavicencio, porque el PPF, el polarizado y el detailing necesitan área controlada, sin polvo y con tiempos de curado. Un trabajo de estos hecho a la intemperie se daña, y preferimos decírtelo antes que prometerte algo que quedaría mal.</p></div>
       </details>
       <details data-reveal>
         <summary>Vengo de lejos. ¿Cuánto tiempo va a estar el carro en el taller?</summary>
-        <div><p>Depende del servicio, y por eso te lo decimos al cotizar y no al recibir el carro. Un polarizado es de horas; un PPF completo o una pintura general son de varios días. Si vienes de Granada, Puerto Gaitán o Fuente de Oro, organizamos la agenda alrededor de eso.</p></div>
+        <div><p>Depende del servicio, y por eso te lo decimos al cotizar y no al recibir el carro. Un polarizado es de horas; un PPF completo es de varios días. Si vienes de Granada, Puerto Gaitán o Fuente de Oro, organizamos la agenda alrededor de eso.</p></div>
       </details>
       <details data-reveal>
         <summary>¿Puedo dejar el carro varios días?</summary>
@@ -1201,11 +1163,11 @@
       </details>
       <details data-reveal>
         <summary>¿Vale la pena viajar desde Granada o Acacías por esto?</summary>
-        <div><p>Depende de qué necesites. Para un servicio pequeño, quizá no. Para PPF, pintura, detailing de corrección o un equipamiento 4x4 completo, la mayoría de nuestros clientes del sur del Meta hace el viaje porque es donde consiguen el material y la mano de obra especializada. Cuéntanos tu caso y te decimos con franqueza si te conviene.</p></div>
+        <div><p>Depende de qué necesites. Para un servicio pequeño, quizá no. Para PPF, detailing de corrección o un equipamiento 4x4 completo, la mayoría de nuestros clientes del sur del Meta hace el viaje porque es donde consiguen el material y la mano de obra especializada. Cuéntanos tu caso y te decimos con franqueza si te conviene.</p></div>
       </details>
       <details data-reveal>
         <summary>¿Cotizan por WhatsApp sin que lleve el carro?</summary>
-        <div><p>Sí, para la mayoría de los servicios. Con la marca, el modelo, el año y unas fotos podemos darte un rango cerrado. Lo que sí necesita ver el carro en persona es la pintura y el PDR, porque el estado real de la lámina no siempre se aprecia en una foto.</p></div>
+        <div><p>Sí, para la mayoría de los servicios. Con la marca, el modelo, el año y unas fotos podemos darte un rango cerrado. Lo que sí necesita ver el carro en persona es el PDR, porque el estado real de la lámina no siempre se aprecia en una foto.</p></div>
       </details>
       <details data-reveal>
         <summary>¿Manejan facturación para empresas del Meta?</summary>
