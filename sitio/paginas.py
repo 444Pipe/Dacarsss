@@ -1,6 +1,6 @@
 """Las páginas del sitio que no salen de la base de datos.
 
-Son las 12 landings de servicio, el hub del Meta y la portada. El contenido sigue viviendo en
+Son las 10 landings de servicio, el hub del Meta y la portada. El contenido sigue viviendo en
 las plantillas (una por página, migradas desde los HTML originales con
 `tools/migrar-a-django.py`); esta lista es solo el índice: qué URL sirve qué
 plantilla, y con qué prioridad va al sitemap.
@@ -21,13 +21,20 @@ SERVICIOS = [
     ("sonido-para-carros-villavicencio", "Sonido"),
     ("llantas-villavicencio", "Llantas"),
     ("pdr-desabolladura-sin-pintura-villavicencio", "PDR"),
-    ("latoneria-villavicencio", "Latonería"),
-    ("pintura-automotriz-villavicencio", "Pintura"),
     ("kits-de-actualizacion-villavicencio", "Kits de actualización"),
 ]
 
 SLUGS = [slug for slug, _ in SERVICIOS]
 NOMBRES = dict(SERVICIOS)
+
+# Servicios que DACARS dejó de ofrecer (diciembre de 2026) y a qué página
+# manda ahora cada dirección. Siguen circulando en Google y en los chats: sin
+# el 301 esas visitas terminarían en un 404. Cada una va al servicio vigente
+# más cercano a lo que la persona buscaba.
+RETIRADAS = {
+    "latoneria-villavicencio": "pdr-desabolladura-sin-pintura-villavicencio",
+    "pintura-automotriz-villavicencio": "detailing-villavicencio",
+}
 
 # El hub del departamento. No es un servicio y por eso no entra en la lista
 # de arriba: no tiene catálogo propio y no compite por «<servicio> en

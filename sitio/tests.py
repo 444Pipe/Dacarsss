@@ -12,7 +12,7 @@ import re
 from django.conf import settings
 from django.test import TestCase
 
-from sitio.paginas import HUB_META, SLUGS
+from sitio.paginas import HUB_META, RETIRADAS, SLUGS
 
 
 class UrlsDelSitio(TestCase):
@@ -60,6 +60,24 @@ class UrlsDelSitio(TestCase):
         # y la visita aparece como tráfico directo.
         r = self.client.get("/ppf-villavicencio.html?utm_source=instagram")
         self.assertEqual(r["Location"], "/ppf-villavicencio?utm_source=instagram")
+
+    def test_los_servicios_retirados_redirigen(self):
+        # DACARS ya no hace latonería ni pintura. Las direcciones siguen
+        # circulando, así que van con 301 a una página que sí existe.
+        for slug, destino in RETIRADAS.items():
+            for final in ("", ".html", "/"):
+                with self.subTest(url=slug + final):
+                    r = self.client.get("/" + slug + final + "?utm_source=x")
+                    self.assertEqual(r.status_code, 301)
+                    self.assertEqual(r["Location"], "/" + destino + "?utm_source=x")
+            self.assertEqual(self.client.get("/" + destino).status_code, 200)
+
+    def test_ninguna_pagina_ofrece_un_servicio_retirado(self):
+        for ruta in _paginas() + ["/sitemap.xml"]:
+            html = self.client.get(ruta).content.decode()
+            for slug in RETIRADAS:
+                with self.subTest(ruta=ruta, slug=slug):
+                    self.assertNotIn(slug, html)
 
     def test_cada_landing_conserva_su_canonical(self):
         # El dominio se lee de la configuracion y no se escribe aca: si manana
@@ -269,11 +287,9 @@ class InvariantesDeSeo(TestCase):
 
     def test_las_paginas_nuevas_estan_enlazadas(self):
         # Una landing sin enlaces entrantes es una landing que Google rastrea
-        # tarde y mal. Las dos últimas en llegar son las que más riesgo corren
-        # de quedarse sueltas.
+        # tarde y mal.
         portada = self.html["/"]
-        for destino in ("/pintura-automotriz-villavicencio",
-                        "/%s" % HUB_META):
+        for destino in ["/" + s for s in SLUGS + [HUB_META]]:
             with self.subTest(destino=destino):
                 self.assertIn('href="%s"' % destino, portada,
                               "la portada no enlaza a " + destino)

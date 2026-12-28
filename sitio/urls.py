@@ -2,7 +2,7 @@ from django.urls import path
 from django.views.generic import RedirectView
 
 from sitio import views
-from sitio.paginas import HUB_META, SLUGS
+from sitio.paginas import HUB_META, RETIRADAS, SLUGS
 
 urlpatterns = [
     path("", views.portada, name="portada"),
@@ -38,4 +38,10 @@ for pagina in SLUGS + [HUB_META]:
     urlpatterns += [
         path(pagina + ".html", _a_la_limpia(pagina)),
         path(pagina + "/", _a_la_limpia(pagina)),
+    ]
+
+# Los servicios retirados, en sus tres formas y en un solo salto.
+for retirada, destino in RETIRADAS.items():
+    urlpatterns += [
+        path(retirada + final, _a_la_limpia(destino)) for final in ("", ".html", "/")
     ]

@@ -4,7 +4,7 @@ Prepara una foto para la intro de una landing de servicio.
 
     python tools/fotos-servicios.py <imagen-original> <nombre>
 
-    python tools/fotos-servicios.py ~/Descargas/latoneria.png latoneria
+    python tools/fotos-servicios.py ~/Descargas/detailing.png detailing
 
 Recorta al centro en cuadrado y deja tres WebP en static/img/servicios/:
 <nombre>-600.webp, <nombre>-900.webp y <nombre>-1200.webp. Son los que pide
